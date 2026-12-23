@@ -15,7 +15,7 @@ const rawEntrypoints = await getEntrypoints(manifest);
 const entrypoints = await validateEntrypoints(rawEntrypoints);
 const watch = process.argv.includes("--watch") || process.argv.includes("-w");
 
-const watchFlag = watch ? "--watch" : "";
+const watchArgs = watch ? ["--watch"] : [];
 console.log("building extension...");
 // clean the extension directory
 await fs.rm(path.join(projectDir, outdir), { recursive: true, force: true });
@@ -37,7 +37,7 @@ const { stdout, stderr } = Bun.spawn(
     [
         "bun",
         "build",
-        watchFlag,
+        ...watchArgs,
         ...entrypoints,
         "--target",
         "browser",
