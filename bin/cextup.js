@@ -4,6 +4,7 @@
 import fs from "fs/promises";
 import path from "path";
 import readline from "readline";
+import { fileURLToPath } from "url";
 
 const cextupRoot = path.join(path.dirname(getScriptPath()), "..");
 
@@ -124,7 +125,7 @@ async function scaffold(name, handle, usePrettier, useVercel, useServer) {
 
 function getScriptPath() {
     try {
-        return new URL(import.meta.url).pathname;
+        return fileURLToPath(import.meta.url);
     } catch (err) {
         const p = process.argv[1];
         if (!p) {
